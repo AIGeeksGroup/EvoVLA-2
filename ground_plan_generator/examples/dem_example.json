@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "demo_001",
+  "task": "Find the red box and guide the ground robot to manipulation range.",
+  "coordinate_assumptions": {
+    "bev_available": false,
+    "global_metric_map_available": false,
+    "uav_camera": "front_view",
+    "ground_camera": "front_view"
+  },
+  "keyframes": [
+    {
+      "id": "kf_000",
+      "timestamp_s": 0.0,
+      "image_path": "uav/kf_000.jpg",
+      "caption": "A corridor-like open area with a doorway visible on the left.",
+      "visible_objects": ["doorway", "wall"],
+      "visual_anchors": [
+        {
+          "label": "left doorway",
+          "attributes": ["rectangular frame", "open passage"],
+          "confidence": 0.82
+        }
+      ],
+      "target_candidates": [],
+      "confidence": 0.82
+    },
+    {
+      "id": "kf_001",
+      "timestamp_s": 8.2,
+      "image_path": "uav/kf_001.jpg",
+      "caption": "A red rectangular object candidate is beside a table after the doorway.",
+      "visible_objects": ["table", "red box candidate"],
+      "visual_anchors": [
+        {
+          "label": "table",
+          "attributes": ["dark legs", "flat top"],
+          "confidence": 0.78
+        }
+      ],
+      "target_candidates": [
+        {
+          "label": "red box",
+          "appearance": "red rectangular object near the table",
+          "confidence": 0.74
+        }
+      ],
+      "confidence": 0.76
+    }
+  ],
+  "topological_events": [
+    {
+      "event_id": "evt_000",
+      "type": "landmark_observed",
+      "description": "A left doorway was observed from the corridor-like area.",
+      "source_keyframe_ids": ["kf_000"],
+      "confidence": 0.82
+    },
+    {
+      "event_id": "evt_001",
+      "type": "target_candidate_observed",
+      "description": "A possible red box was observed near a table beyond the doorway.",
+      "source_keyframe_ids": ["kf_001"],
+      "confidence": 0.74
+    }
+  ],
+  "action_trace": [
+    {
+      "step": 0,
+      "action": "scan_yaw",
+      "result": "left doorway observed",
+      "source_keyframe_ids": ["kf_000"]
+    },
+    {
+      "step": 1,
+      "action": "move_forward_then_turn_left",
+      "result": "table and red target candidate observed",
+      "source_keyframe_ids": ["kf_001"]
+    }
+  ],
+  "goal_hypotheses": [
+    {
+      "target": "red box",
+      "hypothesis": "The target may be near the table seen after the left doorway.",
+      "source_keyframe_ids": ["kf_001"],
+      "confidence": 0.74
+    }
+  ],
+  "uncertainties": [
+    {
+      "description": "The UAV view does not establish whether the doorway and aisle are traversable for the ground robot.",
+      "source_keyframe_ids": ["kf_000"],
+      "confidence": 0.65
+    },
+    {
+      "description": "The red object has not been verified as the requested box from the ground viewpoint.",
+      "source_keyframe_ids": ["kf_001"],
+      "confidence": 0.74
+    }
+  ],
+  "platform_constraints": {
+    "ground_robot": [
+      "use local obstacle avoidance",
+      "do not assume UAV free space is traversable",
+      "handoff only after target visibility and manipulation range are verified"
+    ]
+  }
+}

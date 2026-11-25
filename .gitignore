@@ -1,0 +1,74 @@
+*.whl
+*_dev
+8b
+dev/
+config.json
+eval_output/
+eval-result/
+hostfile
+core.[0-9]*
+*.out
+captioner_bk/
+slurm-logs/
+captioner/
+hostfile
+*_dev.py
+*_dev.sh
+*.ipynb
+
+
+# Python
+__pycache__
+*.pyc
+*.egg-info
+dist
+
+# Log
+*.log
+*.log.*
+
+# Data
+!**/alpaca-data-conversation.json
+
+# Editor
+.idea
+*.swp
+
+# Other
+.DS_Store
+wandb
+output
+
+runs
+checkpoints
+checkpoints_bak
+ckpts*
+
+*.pt
+
+playground
+*/visualization/*
+.env
+server.log
+
+slurm-scripts
+
+# Sim
+evaluation/habitat-lab
+evaluation/habitat-sim
+evaluation/data/*
+!evaluation/data/connectivity_graphs.pkl
+evaluation/eval_out
+
+/dataset/
+/logs/
+/train_out/
+/captures/
+runs_navila*/
+*.safetensors
+*.pth
+*.ckpt
+*.bin
+.env.*
+/unitree0714/unitree_sdk2_python/
+/evaluation/test_out/

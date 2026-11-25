@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "task": "Find the red box and guide the ground robot to manipulation range.",
+  "plan_summary": "Verify the doorway, search beyond it for the table and red-box candidate, then verify a safe manipulation handoff.",
+  "source_keyframe_ids": [
+    "kf_000",
+    "kf_001"
+  ],
+  "ground_plan": [
+    {
+      "subgoal_id": 0,
+      "navigation_mode": "search",
+      "instruction": "Scan for a doorway matching the rectangular open passage observed by the UAV.",
+      "visual_anchor": {
+        "description": "Rectangular doorway or open passage associated with the UAV's left-doorway observation.",
+        "source_keyframe_ids": [
+          "kf_000"
+        ]
+      },
+      "expected_observation": "A doorway becomes visible from the ground viewpoint and local sensing indicates an approach is possible.",
+      "success_condition": "The doorway is visually matched and the ground robot can approach it using local obstacle avoidance.",
+      "failure_signals": [
+        "No matching doorway is found after a full scan.",
+        "The apparent passage is blocked or unsafe for the ground robot."
+      ],
+      "recovery_action": "Return to the last reliable ground-view anchor, rescan, and request UAV re-observation if ambiguity remains.",
+      "confidence": 0.72
+    },
+    {
+      "subgoal_id": 1,
+      "navigation_mode": "approach",
+      "instruction": "After safely passing the doorway, search for a table and a nearby red rectangular object.",
+      "visual_anchor": {
+        "description": "Table with a nearby red rectangular target candidate.",
+        "source_keyframe_ids": [
+          "kf_001"
+        ]
+      },
+      "expected_observation": "A table and red rectangular object candidate become distinguishable in the ground camera.",
+      "success_condition": "The red-object candidate is visible and can be approached without leaving locally traversable space.",
+      "failure_signals": [
+        "A table is visible but no red candidate can be found.",
+        "Multiple red objects remain indistinguishable."
+      ],
+      "recovery_action": "Scan around the table area and fall back to the verified doorway anchor if the target remains absent.",
+      "confidence": 0.68
+    },
+    {
+      "subgoal_id": 2,
+      "navigation_mode": "handoff",
+      "instruction": "Verify that the red candidate is the requested box and that the manipulator can safely reach it before handoff.",
+      "visual_anchor": {
+        "description": "Verified red box candidate near the table.",
+        "source_keyframe_ids": [
+          "kf_001"
+        ]
+      },
+      "expected_observation": "The target remains clearly visible in the ground or manipulation camera with a stable, unobstructed approach.",
+      "success_condition": "Target identity, visibility, local stability, and manipulation range are all verified.",
+      "failure_signals": [
+        "Target identity is uncertain.",
+        "The target is occluded, unstable, or outside manipulation range."
+      ],
+      "recovery_action": "Reposition locally for a clearer view without declaring handoff, or return to target search.",
+      "confidence": 0.64
+    }
+  ],
+  "handoff_condition": {
+    "all_of": [
+      "The target is verified as the requested red box.",
+      "The target is continuously visible.",
+      "Local sensing confirms a stable, collision-free manipulation setup.",
+      "The manipulator reports that the target is within its working range."
+    ],
+    "verification_instruction": "Use the ground and manipulation cameras plus local range or reachability checks; UAV appearance alone is insufficient.",
+    "on_failure": "Keep navigation control active, reposition for verification, and do not emit the manipulation handoff flag."
+  },
+  "recovery_policy": [
+    {
+      "trigger": "The expected visual anchor is absent after scanning.",
+      "action": "Return to the latest verified anchor and request an updated UAV observation if repeated scans fail.",
+      "return_to_subgoal_id": 0
+    }
+  ],
+  "uncertainties": [
+    {
+      "field": "ground traversability",
+      "description": "Front-view UAV evidence cannot prove that the doorway and aisle are traversable for the ground robot.",
+      "confidence": 0.65,
+      "mitigation": "Require local obstacle and passage verification before advancing."
+    },
+    {
+      "field": "target identity",
+      "description": "The UAV observed a candidate rather than a confirmed red box.",
+      "confidence": 0.74,
+      "mitigation": "Verify appearance from the ground or manipulation camera before handoff."
+    }
+  ]
+}
