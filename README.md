@@ -38,12 +38,29 @@ This release covers [ground planning](ground_plan_generator/README.md), [Go2 dat
 
 | Resource | Source | Use |
 | --- | --- | --- |
-| EvoVLA-2 model | [Model repository](https://huggingface.co/AIGeeksGroup/EvoVLA-2) | Project checkpoints, pending release |
+| EvoVLA-2 Go2 navigation weights | [Hugging Face](https://huggingface.co/AIGeeksGroup/EvoVLA-2/tree/main) | Eight-frame navigation inference and offline replay |
 | UAV and Go2 recordings | [EvoVLA-2 dataset](https://huggingface.co/datasets/AIGeeksGroup/EvoVLA-2) | Aerial observations, navigation training and replay |
 | Manipulation demonstrations | [Discoverse-L](https://huggingface.co/datasets/AIGeeksGroup/Discoverse-L) | Simulated manipulation tasks |
 | Navigation initialization | [NaVILA-Llama3-8B-8F](https://huggingface.co/a8cheng/navila-llama3-8b-8f) | Eight-frame navigation fine-tuning |
 | Ground planner | [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) | Generate plans from keyframes and DEM |
 | Example inputs | [DEM](ground_plan_generator/examples/dem_example.json) · [Ground Plan](ground_plan_generator/examples/ground_plan_example.json) | Validate the plan format locally |
+
+### Download the Go2 navigation checkpoint
+
+The [released checkpoint](https://huggingface.co/AIGeeksGroup/EvoVLA-2/tree/76776d74b9a6cb5780147d3b5dcf1ea58bf6c1be) is the Go2 navigation policy fine-tuned for 9,154 steps (approximately 29 epochs). It includes the language model and tokenizer, vision tower, multimodal projector and inference configuration. The download is approximately 17 GB.
+
+From the root of the cloned repository, install the Hugging Face CLI and download the exact revision for this release.
+
+```bash
+python -m pip install "huggingface_hub==0.35.0"
+hf download AIGeeksGroup/EvoVLA-2 \
+  --revision 76776d74b9a6cb5780147d3b5dcf1ea58bf6c1be \
+  --local-dir ./checkpoints/EvoVLA-2
+```
+
+Use `./checkpoints/EvoVLA-2` as `MODEL_PATH` for [offline replay](#-evaluation). Keep `config.json`, `llm/`, `vision_tower/` and `mm_projector/` together in this directory.
+
+### Prepare the training data
 
 For the default training split, download [the cleaned Go2 data](https://huggingface.co/datasets/AIGeeksGroup/EvoVLA-2/tree/main/data_dog/NaVILA-RealNav-Dog-Combined-Cleaned-20260813) and preserve its directory structure. Set `REALNAV_DATA_ROOT` to the directory containing `annotations.json` and `train/`. For your own recordings, use the [marked capture converter](scripts/convert_marked_capture_to_navila_vlnce_dog.sh).
 
@@ -135,10 +152,11 @@ python -m unittest discover -s ground_plan_generator -p 'test_*.py'
 python -m unittest discover -s evaluation/real_navila/tests -p 'test_*.py'
 ```
 
-For offline replay, start the inference service with a fine-tuned checkpoint in one terminal.
+For offline replay, activate the navigation environment and start the inference service with the [downloaded Go2 checkpoint](#download-the-go2-navigation-checkpoint) in one terminal.
 
 ```bash
-MODEL_PATH=/path/to/finetuned-checkpoint \
+conda activate evovla2
+MODEL_PATH="$PWD/checkpoints/EvoVLA-2" \
 bash evaluation/real_navila/run_navila_infer_service_dog.sh
 ```
 
