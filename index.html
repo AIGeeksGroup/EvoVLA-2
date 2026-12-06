@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EvoVLA-2: Self-Evolving Vision-Language-Action Model for Multi-Agent Loco-Manipulation.">
+  <title>EvoVLA-2 — Multi-Agent Loco-Manipulation</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/pku.svg">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+  <header class="hero">
+    <div class="wrap">
+      <div class="institutions">
+      <a class="institution" href="https://www.pku.edu.cn/" target="_blank" rel="noopener">
+        <img src="assets/pku.svg" alt="Peking University" width="64" height="64">
+      </a>
+      <a class="institution" href="https://nus.edu.sg/" target="_blank" rel="noopener">
+        <img src="assets/nus.png" alt="National University of Singapore" width="64" height="64">
+      </a>
+      </div>
+      <h1><span>EvoVLA-2:</span> Self-Evolving Vision-Language-Action<br>Model for Multi-Agent Loco-Manipulation</h1>
+      <div class="authors" aria-label="Authors">
+        <span><a href="https://believeht029.github.io/" target="_blank" rel="noopener">Ting Huang</a><sup>1*</sup></span>
+        <span><a href="https://github.com/KouKou1210" target="_blank" rel="noopener">Ziyan Mao</a><sup>1*</sup></span>
+        <span><a href="https://jason-xzs.github.io/" target="_blank" rel="noopener">Zishang Xiang</a><sup>1*</sup></span>
+        <span><a href="https://steve-zeyu-zhang.github.io/" target="_blank" rel="noopener">Zeyu Zhang</a><sup>1*†</sup></span>
+        <span><a href="https://scholar.google.com/citations?user=0XE_GW4AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Zida Yang</a><sup>1</sup></span>
+        <span><a href="https://www.comp.nus.edu.sg/~chuats/" target="_blank" rel="noopener">Tat-Seng Chua</a><sup>2</sup></span>
+        <span><a href="https://ha0tang.github.io/" target="_blank" rel="noopener">Hao Tang</a><sup>1✉</sup></span>
+      </div>
+      <p class="affiliation"><span><sup>1</sup> Peking University</span> <span><sup>2</sup> National University of Singapore</span></p>
+      <p class="notes">* Equal contribution &nbsp; † Project lead &nbsp; <a style="color:inherit;text-decoration:none" href="mailto:bjdxtanghao@gmail.com">✉&nbsp;Corresponding&nbsp;author</a></p>
+      <div class="actions">
+        <a class="button" href="https://arxiv.org/" target="_blank" rel="noopener">Paper</a>
+        <a class="button" href="https://github.com/AIGeeksGroup/EvoVLA-2" target="_blank" rel="noopener">Code</a>
+        <a class="button" href="https://huggingface.co/AIGeeksGroup/EvoVLA-2" target="_blank" rel="noopener">Model</a>
+        <a class="button" href="https://huggingface.co/datasets/AIGeeksGroup/EvoVLA-2" target="_blank" rel="noopener">Dataset</a>
+      </div>
+      <figure class="demo" id="demo">
+        <video src="EvoVLA-2-Teaser-1080p.mp4" poster="assets/demo-poster.jpg" controls playsinline preload="metadata" aria-label="Narrated EvoVLA-2 project overview"></video>
+      </figure>
+    </div>
+  </header>
+  <main>
+    <section id="method">
+      <div class="wrap">
+        <h2>Method</h2>
+        <p class="lead">Drone-EgoView Memory organizes aerial keyframes into a spatial map. A vision-language model turns this map into a route for the quadruped. Once the quadruped verifies its position, the arm takes over. Feedback from each stage helps the robots refine their actions.</p>
+        <figure class="paper-figure">
+          <a href="assets/method.png"><img src="assets/method.png" alt="EvoVLA-2 architecture and handoff from aerial exploration to navigation and manipulation" loading="lazy"></a>
+        </figure>
+      </div>
+    </section>
+    <section class="experiments" id="real-sim">
+      <div class="wrap">
+        <h2>Robotic Manipulation</h2>
+        <!-- Simulation: Discoverse-L scripted demonstrations. Real robot: https://aigeeksgroup.github.io/EvoVLA/ -->
+        <div class="motion">
+          <h3>Block stacking</h3>
+          <div class="pair">
+            <figure class="clip">
+              <video src="assets/videos/stack.mp4" poster="assets/videos/stack.jpg" controls autoplay muted loop playsinline aria-label="Block stacking · Discoverse-L simulation"></video>
+              <figcaption>Simulation</figcaption>
+            </figure>
+            <figure class="clip">
+              <video src="assets/videos/arm-stack.mp4" poster="assets/videos/arm-stack.jpg" controls autoplay muted loop playsinline aria-label="Block stacking · Real robot recording from the EvoVLA project"></video>
+              <figcaption>Real robot</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="motion">
+          <h3>Cup placement</h3>
+          <div class="pair">
+            <figure class="clip">
+              <video src="assets/videos/cup.mp4" poster="assets/videos/cup.jpg" controls autoplay muted loop playsinline aria-label="Cup placement · Discoverse-L simulation"></video>
+              <figcaption>Simulation</figcaption>
+            </figure>
+            <figure class="clip">
+              <video src="assets/videos/arm-place.mp4" poster="assets/videos/arm-place.jpg" controls autoplay muted loop playsinline aria-label="Cup placement · Real robot recording from the EvoVLA project"></video>
+              <figcaption>Real robot</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="motion">
+          <h3>Bridge assembly</h3>
+          <div class="pair">
+            <figure class="clip">
+              <video src="assets/videos/bridge.mp4" poster="assets/videos/bridge.jpg" controls autoplay muted loop playsinline aria-label="Bridge assembly · Discoverse-L simulation"></video>
+              <figcaption>Simulation</figcaption>
+            </figure>
+            <figure class="clip">
+              <video src="assets/videos/arm-bridge.mp4" poster="assets/videos/arm-bridge.jpg" controls autoplay muted loop playsinline aria-label="Bridge assembly · Real robot recording from the EvoVLA project"></video>
+              <figcaption>Real robot</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="navigation">
+      <div class="wrap">
+        <h2>Indoor Navigation</h2>
+        <!-- Two pairs of UAV keyframes, followed by two manually guided Go2 recordings. -->
+        <div class="navigation-clips">
+          <figure class="clip">
+            <video src="assets/videos/uav-lobby.mp4" poster="assets/videos/uav-lobby.jpg" controls autoplay muted loop playsinline aria-label="UAV · Lobby overview · Aerial keyframes"></video>
+            <figcaption>UAV · Lobby overview</figcaption>
+          </figure>
+          <figure class="clip">
+            <video src="assets/videos/uav-doorway.mp4" poster="assets/videos/uav-doorway.jpg" controls autoplay muted loop playsinline aria-label="UAV · Doorway view · Aerial keyframes"></video>
+            <figcaption>UAV · Doorway view</figcaption>
+          </figure>
+          <figure class="clip">
+            <video src="assets/videos/go2.mp4" poster="assets/videos/go2.jpg" controls autoplay muted loop playsinline aria-label="Go2 · Room entry · Manually guided"></video>
+            <figcaption>Go2 · Room entry</figcaption>
+          </figure>
+          <figure class="clip">
+            <video src="assets/videos/curtain.mp4" poster="assets/videos/curtain.jpg" controls autoplay muted loop playsinline aria-label="Go2 · Curtain approach · Manually guided"></video>
+            <figcaption>Go2 · Curtain approach</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="bibtex">
+      <div class="wrap">
+        <h2>BibTeX</h2>
+        <pre class="citation"><code>@misc{huang2026evovla2,
+  title  = {{EvoVLA-2}: Self-Evolving Vision-Language-Action Model for Multi-Agent Loco-Manipulation},
+  author = {Huang, Ting and Mao, Ziyan and Xiang, Zishang and Zhang, Zeyu and Yang, Zida and Chua, Tat-Seng and Tang, Hao},
+  year   = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
