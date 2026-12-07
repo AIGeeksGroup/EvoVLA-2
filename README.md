@@ -8,7 +8,7 @@ This is the official repository for the paper
 
 > **EvoVLA-2: Self-Evolving Vision-Language-Action Model for Multi-Agent Loco-Manipulation**
 >
-> [Ting Huang](https://believeht029.github.io/)\*, [Ziyan Mao](https://github.com/KouKou1210)\*, [Zishang Xiang](https://jason-xzs.github.io/)\*, [Zeyu Zhang](https://steve-zeyu-zhang.github.io/)\*<sup>†</sup>, [Zida Yang](https://scholar.google.com/citations?user=0XE_GW4AAAAJ&hl=zh-CN), [Tat-Seng Chua](https://www.comp.nus.edu.sg/~chuats/), and [Hao Tang](https://ha0tang.github.io/)<sup>‡</sup>
+> [Ting Huang](https://believeht029.github.io/)\*, [Ziyan Mao](https://github.com/KouKou1210)\*, [Zishang Xiang](https://jason-xzs.github.io/)\*, [Zeyu Zhang](https://steve-zeyu-zhang.github.io/)\*<sup>†</sup>, [Zida Yang](https://yzd2002.github.io/), [Tat-Seng Chua](https://www.comp.nus.edu.sg/~chuats/), and [Hao Tang](https://ha0tang.github.io/)<sup>‡</sup>
 >
 > Peking University · National University of Singapore
 >
